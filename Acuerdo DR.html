@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acuerdo de Responsabilidad — Staff</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0c1a; --surface: #16132a; --surface2: #1e1a35; --border: #2d2850;
+    --accent: #a855f7; --accent2: #ec4899; --blue: #38bdf8; --green: #34d399;
+    --gold: #fbbf24; --red: #f87171; --text: #ede9fe; --muted: #7c7299;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Nunito',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; top:-300px; left:-200px; width:700px; height:700px; background:radial-gradient(circle,rgba(168,85,247,0.09) 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after  { content:''; position:fixed; bottom:-300px; right:-200px; width:700px; height:700px; background:radial-gradient(circle,rgba(236,72,153,0.08) 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .container { max-width:860px; margin:0 auto; padding:64px 20px 120px; position:relative; z-index:1; }
+
+  /* HEADER */
+  .header { text-align:center; margin-bottom:60px; }
+  .header-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(168,85,247,0.15); border:1.5px solid rgba(168,85,247,0.35); color:#c084fc; font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; padding:7px 20px; border-radius:999px; margin-bottom:24px; }
+  .dot-blink { width:7px; height:7px; background:var(--accent2); border-radius:50%; box-shadow:0 0 10px var(--accent2); animation:blink 1.5s infinite; display:inline-block; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+  .header h1 { font-size:clamp(44px,8vw,82px); font-weight:900; line-height:1.05; color:#fff; letter-spacing:-1px; }
+  .header h1 .grad { background:linear-gradient(120deg,#a855f7,#ec4899,#f97316); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header-sub { margin-top:10px; font-size:14px; color:var(--muted); font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  .date-stamp { display:inline-block; margin-top:16px; font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; color:var(--gold); background:rgba(251,191,36,0.1); border:1.5px solid rgba(251,191,36,0.25); padding:5px 16px; border-radius:999px; }
+
+  /* AGREEMENT SECTIONS */
+  .section { margin-bottom:18px; border:1.5px solid var(--border); border-radius:18px; overflow:hidden; background:var(--surface); transition:border-color 0.25s,transform 0.2s; }
+  .section:hover { border-color:rgba(168,85,247,0.45); transform:translateY(-2px); }
+  .section-header { display:flex; align-items:center; gap:12px; padding:16px 24px; background:var(--surface2); border-bottom:1.5px solid var(--border); }
+  .section-pill { font-family:'Space Grotesk',sans-serif; font-size:10px; font-weight:700; color:#c084fc; background:rgba(168,85,247,0.15); border:1.5px solid rgba(168,85,247,0.3); padding:3px 10px; border-radius:999px; letter-spacing:1px; flex-shrink:0; }
+  .section-title { font-size:17px; font-weight:800; color:#fff; }
+  .section-emoji { margin-left:auto; font-size:22px; }
+  .section-body { padding:8px 24px 16px; }
+  .rule { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .rule:last-child { border-bottom:none; padding-bottom:4px; }
+  .rule-num { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; color:var(--accent); background:rgba(168,85,247,0.12); border:1.5px solid rgba(168,85,247,0.22); padding:3px 9px; border-radius:999px; flex-shrink:0; margin-top:1px; }
+  .rule-text { font-size:14.5px; line-height:1.65; color:#c4bce0; font-weight:600; }
+  .rule-text strong { color:#fff; font-weight:800; }
+  .rule-text em { color:var(--muted); font-style:italic; }
+  .rule-text .warn { color:var(--red); font-weight:800; background:rgba(248,113,113,0.1); padding:1px 7px; border-radius:6px; }
+  .rule-text code { font-family:'Space Grotesk',monospace; font-size:12px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.25); padding:1px 7px; border-radius:8px; color:var(--blue); }
+
+  /* DIVIDER */
+  .divider { height:2px; background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent); opacity:0.35; margin:48px 0; border-radius:999px; }
+  .divider-label { text-align:center; margin:-16px 0 32px; }
+  .divider-label span { font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); background:var(--bg); padding:0 16px; }
+
+  /* SANCTION BLOCKS */
+  .sanction-block { margin-bottom:18px; border:1.5px solid var(--border); border-radius:18px; overflow:hidden; background:var(--surface); transition:border-color 0.25s,transform 0.2s; }
+  .sanction-block:hover { transform:translateY(-2px); }
+  .mute-block:hover { border-color:rgba(56,189,248,0.45); }
+  .warn-block:hover { border-color:rgba(251,191,36,0.45); }
+  .ban-block:hover  { border-color:rgba(248,113,113,0.45); }
+  .sanction-header { display:flex; align-items:center; gap:12px; padding:16px 24px; background:var(--surface2); border-bottom:1.5px solid var(--border); }
+  .pill-mute { font-family:'Space Grotesk',sans-serif; font-size:10px; font-weight:700; color:var(--blue); background:rgba(56,189,248,0.12); border:1.5px solid rgba(56,189,248,0.28); padding:3px 10px; border-radius:999px; flex-shrink:0; }
+  .pill-warn { font-family:'Space Grotesk',sans-serif; font-size:10px; font-weight:700; color:var(--gold); background:rgba(251,191,36,0.12); border:1.5px solid rgba(251,191,36,0.28); padding:3px 10px; border-radius:999px; flex-shrink:0; }
+  .pill-ban  { font-family:'Space Grotesk',sans-serif; font-size:10px; font-weight:700; color:var(--red);  background:rgba(248,113,113,0.12); border:1.5px solid rgba(248,113,113,0.28); padding:3px 10px; border-radius:999px; flex-shrink:0; }
+  .sanction-title { font-size:17px; font-weight:800; color:#fff; }
+  .sanction-body { padding:8px 24px 16px; }
+  .sanction-item { display:flex; gap:14px; align-items:flex-start; padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .sanction-item:last-child { border-bottom:none; padding-bottom:4px; }
+  .badge-mute { font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; color:var(--blue); background:rgba(56,189,248,0.12); border:1.5px solid rgba(56,189,248,0.22); padding:3px 10px; border-radius:999px; flex-shrink:0; white-space:nowrap; margin-top:2px; }
+  .badge-warn { font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; color:var(--gold); background:rgba(251,191,36,0.1);  border:1.5px solid rgba(251,191,36,0.22);  padding:3px 10px; border-radius:999px; flex-shrink:0; white-space:nowrap; margin-top:2px; }
+  .badge-ban  { font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; color:var(--red);  background:rgba(248,113,113,0.1); border:1.5px solid rgba(248,113,113,0.22); padding:3px 10px; border-radius:999px; flex-shrink:0; white-space:nowrap; margin-top:2px; }
+  .sanction-text { font-size:14px; line-height:1.6; color:#c4bce0; font-weight:600; }
+  .sanction-text strong { color:#fff; font-weight:800; }
+
+  /* NOTE BOX */
+  .note-box { background:rgba(168,85,247,0.07); border:1.5px solid rgba(168,85,247,0.2); border-radius:14px; padding:20px 22px; margin-top:8px; display:flex; flex-direction:column; gap:10px; }
+
+  /* ADVERTENCIA FILTRACION */
+  .filter-warning { background:rgba(248,113,113,0.08); border:2px solid rgba(248,113,113,0.4); border-radius:16px; padding:20px 24px; margin:32px 0; display:flex; gap:16px; align-items:flex-start; }
+  .filter-warning-icon { font-size:28px; flex-shrink:0; }
+  .filter-warning-body {}
+  .filter-warning-title { font-size:15px; font-weight:900; color:var(--red); margin-bottom:6px; }
+  .filter-warning-text { font-size:13px; color:#c4bce0; font-weight:600; line-height:1.6; }
+  .note-item { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:#a99ec9; line-height:1.65; font-weight:600; }
+  .note-item::before { content:'📌'; flex-shrink:0; }
+
+  /* FORM */
+  .agreement-card { border:2px solid rgba(168,85,247,0.3); border-radius:20px; background:var(--surface); overflow:hidden; }
+  .agreement-header { background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(236,72,153,0.12)); border-bottom:1.5px solid rgba(168,85,247,0.2); padding:20px 28px; display:flex; align-items:center; gap:12px; }
+  .agreement-header h2 { font-size:22px; font-weight:900; color:#fff; }
+  .agreement-body { padding:28px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media(max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+  .field { display:flex; flex-direction:column; gap:7px; }
+  .field label { font-size:11px; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+  .field input,.field textarea,.field select { background:var(--bg); border:1.5px solid var(--border); color:var(--text); font-family:'Nunito',sans-serif; font-size:14px; font-weight:600; padding:11px 14px; border-radius:12px; outline:none; transition:border-color 0.2s,box-shadow 0.2s; resize:none; }
+  .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(168,85,247,0.1); }
+  .field textarea { min-height:90px; }
+  .field select option { background:#1e1a35; }
+  .checkbox-wrap { display:flex; align-items:flex-start; gap:12px; margin:20px 0; padding:16px 18px; background:rgba(168,85,247,0.07); border:1.5px solid rgba(168,85,247,0.2); border-radius:12px; cursor:pointer; transition:background 0.2s,border-color 0.2s; }
+  .checkbox-wrap:hover { background:rgba(168,85,247,0.12); border-color:rgba(168,85,247,0.38); }
+  .checkbox-wrap input[type="checkbox"] { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; margin-top:2px; }
+  .checkbox-label { font-size:13.5px; color:#a99ec9; line-height:1.6; font-weight:600; }
+  .checkbox-label strong { color:#fff; }
+  .submit-btn { width:100%; padding:15px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; font-family:'Nunito',sans-serif; font-size:16px; font-weight:900; letter-spacing:2px; text-transform:uppercase; border:none; border-radius:12px; cursor:pointer; transition:opacity 0.2s,transform 0.1s,box-shadow 0.2s; box-shadow:0 4px 20px rgba(168,85,247,0.3); }
+  .submit-btn:hover:not(:disabled) { opacity:0.88; box-shadow:0 6px 28px rgba(168,85,247,0.45); transform:translateY(-1px); }
+  .submit-btn:active:not(:disabled) { transform:scale(0.99); }
+  .submit-btn:disabled { opacity:0.3; cursor:not-allowed; box-shadow:none; }
+  .sending-state { text-align:center; padding:20px; color:var(--muted); font-weight:700; font-size:14px; display:none; }
+  .sending-state .spin { display:inline-block; animation:spin 1s linear infinite; font-size:24px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .success-banner { display:none; text-align:center; padding:32px; background:rgba(52,211,153,0.07); border:1.5px solid rgba(52,211,153,0.25); border-radius:12px; margin-bottom:20px; }
+  .success-banner .s-icon { font-size:44px; display:block; margin-bottom:10px; }
+  .success-banner p { color:var(--green); font-size:16px; font-weight:800; }
+  .success-banner small { color:var(--muted); font-size:12px; font-weight:600; }
+  .error-banner { display:none; text-align:center; padding:20px; background:rgba(248,113,113,0.07); border:1.5px solid rgba(248,113,113,0.25); border-radius:12px; margin-bottom:16px; color:var(--red); font-size:14px; font-weight:700; }
+  .toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--surface2); border:1.5px solid var(--green); color:var(--green); font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; padding:12px 26px; border-radius:999px; z-index:999; transition:transform 0.3s ease; white-space:nowrap; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .footer { position:fixed; bottom:0; right:0; padding:8px 18px; font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; color:var(--muted); background:rgba(14,12,26,0.88); backdrop-filter:blur(8px); border-top-left-radius:12px; border-left:1.5px solid var(--border); border-top:1.5px solid var(--border); letter-spacing:0.5px; z-index:100; }
+  .footer span { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge"><span class="dot-blink"></span> ⚠️ Documento Oficial — Lectura Obligatoria</div>
+    <h1>Acuerdo de<br><span class="grad">Responsabilidad</span></h1>
+    <p class="header-sub">📋 Staff — Normas de conducta y compromisos</p>
+    <div class="date-stamp" id="date-stamp"></div>
+  </div>
+
+  <!-- I -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-pill">I</span>
+      <span class="section-title">⚔️ Uso del Poder</span>
+      <span class="section-emoji">🛡️</span>
+    </div>
+    <div class="section-body">
+      <div class="rule"><span class="rule-num">01</span><p class="rule-text"><strong>🚫 CERO ABUSO:</strong> Nada de comandos por risas. Si usas <code>/mute</code>, <code>/kick</code> o <code>/ban</code> por un meme o porque alguien te cayó mal, <span class="warn">te vas fuera ese mismo rato.</span></p></div>
+      <div class="rule"><span class="rule-num">02</span><p class="rule-text"><strong>👑 AMIGUISMOS:</strong> Tus amigos <strong>no tienen corona</strong>. Si un amigo rompe las reglas, lo sancionas igual. Si vemos que perdonas faltas, el sancionado serás tú.</p></div>
+      <div class="rule"><span class="rule-num">03</span><p class="rule-text"><strong>🧠 CRITERIO Y SENTIDO COMÚN:</strong> Las reglas están escritas, pero usa el cerebro. No seas un robot, pero tampoco un dictador. Si tienes dudas, <strong>pregunta antes de actuar.</strong></p></div>
+    </div>
+  </div>
+
+  <!-- II -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-pill">II</span>
+      <span class="section-title">🔒 Confidencialidad y Lealtad</span>
+      <span class="section-emoji">🤫</span>
+    </div>
+    <div class="section-body">
+      <div class="rule"><span class="rule-num">04</span><p class="rule-text"><strong>📵 LO QUE PASA EN EL STAFF, SE QUEDA AQUÍ:</strong> Prohibido filtrar capturas de canales privados o chismear sobre actualizaciones. Las filtraciones son motivo de <span class="warn">DEMOTE + WARN INAPELABLE.</span></p></div>
+      <div class="rule"><span class="rule-num">05</span><p class="rule-text"><strong>🙅 CERO HAMBRE DE RANGO:</strong> Prohibido pedir promotes, roles especiales o permisos extra cada dos por tres. Si trabajas bien, se te reconocerá. Si insistes, <span class="warn">pierdes el rango por pesado.</span></p></div>
+      <div class="rule"><span class="rule-num">06</span><p class="rule-text"><strong>📜 LOGS SAGRADOS:</strong> Prohibido tocar o borrar canales de registros. Si intentas ocultar tus huellas borrando logs, asumimos que hiciste algo malo y <span class="warn">vas fuera.</span></p></div>
+    </div>
+  </div>
+
+  <!-- III -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-pill">III</span>
+      <span class="section-title">🎭 Conducta y Ejemplo</span>
+      <span class="section-emoji">✨</span>
+    </div>
+    <div class="section-body">
+      <div class="rule"><span class="rule-num">07</span><p class="rule-text"><strong>😤 CERO DRAMAS PÚBLICOS:</strong> Si tienes un problema con otro Staff, se habla por privado. El primero que tire indirectas en el chat general <span class="warn">se va a miembro.</span></p></div>
+      <div class="rule"><span class="rule-num">08</span><p class="rule-text"><strong>🙏 HUMILDAD ANTE TODO:</strong> No uses el rango para amenazar tipo <em>"Cuidado que soy admin"</em>. Eso es de inmaduro. Eres el ejemplo, no el matón del server.</p></div>
+      <div class="rule"><span class="rule-num">09</span><p class="rule-text"><strong>👀 SHADOW MODDING:</strong> No avises a tus amigos para que borren cosas antes de que los pesquemos. Si encubres a alguien, <span class="warn">eres igual de culpable.</span></p></div>
+    </div>
+  </div>
+
+  <!-- IV -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-pill">IV</span>
+      <span class="section-title">⚙️ Trabajo y Mantenimiento</span>
+      <span class="section-emoji">🔧</span>
+    </div>
+    <div class="section-body">
+      <div class="rule"><span class="rule-num">10</span><p class="rule-text"><strong>👻 ACTIVIDAD REAL:</strong> Si desapareces 3 días sin avisar en <code>#💤・justificaciones</code>, te quitamos el rango. <strong>No queremos fantasmas.</strong></p></div>
+      <div class="rule"><span class="rule-num">11</span><p class="rule-text"><strong>🎫 ATENCIÓN DE TICKETS:</strong> Si hay tickets abiertos y estás hablando en el general, estás fallando. Si estás conectado, <strong>estás disponible.</strong></p></div>
+      <div class="rule"><span class="rule-num">12</span><p class="rule-text"><strong>🛑 NO TOCAR LA CONFIGURACIÓN:</strong> Aunque tengas permisos, no cambies canales, colores o bots si nadie te lo pidió. <em>No eres decorador de interiores.</em></p></div>
+      <div class="rule"><span class="rule-num">13</span><p class="rule-text"><strong>🔔 USO DE PINGS:</strong> El <code>@everyone</code> o <code>@here</code> solo se usa con permiso o emergencia real. Si pingeas por una tontería, <span class="warn">pierdes el permiso + demote permanente.</span></p></div>
+    </div>
+  </div>
+
+  <!-- V -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-pill">V</span>
+      <span class="section-title">📝 Registro y Pruebas</span>
+      <span class="section-emoji">🔍</span>
+    </div>
+    <div class="section-body">
+      <div class="rule"><span class="rule-num">14</span><p class="rule-text"><strong>📸 SANCIONES CON BASE:</strong> Todo ban o mute tiene que llevar su razón clara y <strong>captura de prueba</strong>. Si el Owner o un Admin te preguntan y no tienes pruebas, <span class="warn">se te cae todo.</span></p></div>
+    </div>
+  </div>
+
+  <!-- ADVERTENCIA FILTRACION -->
+  <div class="filter-warning">
+    <div class="filter-warning-icon">🚨</div>
+    <div class="filter-warning-body">
+      <div class="filter-warning-title">⚠️ ADVERTENCIA — CONFIDENCIALIDAD</div>
+      <div class="filter-warning-text">Filtrar o compartir esta página fuera del equipo de staff tiene consecuencias directas e inapelables: <strong style="color:var(--red)">1 Warn Inapelable + Baneo de Moderación + Mute de 14 Días.</strong> Esta página es de uso exclusivo del staff. Si se detecta una filtración, la sanción se aplica de inmediato sin derecho a apelación.</div>
+    </div>
+  </div>
+
+  <!-- ═══════ LISTA DE SANCIONES ═══════ -->
+  <div class="divider"></div>
+  <div class="divider-label"><span>🛡️ LISTA DE SANCIONES — BLOX DOG</span></div>
+
+
+  <!-- MUTES -->
+  <div class="sanction-block mute-block">
+    <div class="sanction-header">
+      <span class="pill-mute">MUTES</span>
+      <span class="sanction-title">🔇 Sanciones de Silencio</span>
+      <span class="section-emoji">⏱️</span>
+    </div>
+    <div class="sanction-body">
+      <div class="sanction-item"><span class="badge-mute">15 min</span><p class="sanction-text"><strong>Spam en canales de tradeo:</strong> Publicar el mismo trade más de 3 veces seguidas.</p></div>
+      <div class="sanction-item"><span class="badge-mute">20 min</span><p class="sanction-text"><strong>Lenguaje ofensivo:</strong> Uso de palabras fuertes (con previa advertencia).</p></div>
+      <div class="sanction-item"><span class="badge-mute">30 min</span><p class="sanction-text"><strong>Spam de contenido aleatorio:</strong> Enviar comandos o texto fuera de contexto.</p></div>
+      <div class="sanction-item"><span class="badge-mute">30 min</span><p class="sanction-text"><strong>Peleas o discusiones:</strong> Generar toxicidad o discusiones tóxicas en canales públicos.</p></div>
+      <div class="sanction-item"><span class="badge-mute">30–60 min</span><p class="sanction-text"><strong>Falta de respeto al staff:</strong> Actitud desafiante o insultos directos al staff del servidor.</p></div>
+      <div class="sanction-item"><span class="badge-mute">30–60 min</span><p class="sanction-text"><strong>Flood excesivo:</strong> Enviar muchas líneas cortas o emojis que llenen la pantalla.</p></div>
+      <div class="sanction-item"><span class="badge-mute">30–60 min</span><p class="sanction-text"><strong>Burlas o acoso:</strong> Acoso constante hacia un usuario (con previa advertencia).</p></div>
+      <div class="sanction-item"><span class="badge-mute">45 min</span><p class="sanction-text"><strong>Walltext:</strong> Mandar textos excesivamente largos que resulten en molestia al leer el chat.</p></div>
+      <div class="sanction-item"><span class="badge-mute">1 hora</span><p class="sanction-text"><strong>Spam disimulado en sorteos:</strong> Intentar saltarse requisitos o spamear para "tener más suerte".</p></div>
+    </div>
+  </div>
+
+  <!-- WARNS -->
+  <div class="sanction-block warn-block">
+    <div class="sanction-header">
+      <span class="pill-warn">WARNS</span>
+      <span class="sanction-title">⚠️ Advertencias</span>
+      <span class="section-emoji">📋</span>
+    </div>
+    <div class="sanction-body">
+      <div class="sanction-item"><span class="badge-warn">Warn</span><p class="sanction-text"><strong>Tickets innecesarios:</strong> Abrir tickets de soporte para saludar, preguntar cosas básicas o simplemente molestar. (También aplica a muteados.)</p></div>
+      <div class="sanction-item"><span class="badge-warn">Warn / Aislamiento</span><p class="sanction-text"><strong>Mal uso de tickets:</strong> Reportes falsos o insultar a través de tickets y/o el canal de reportes.</p></div>
+      <div class="sanction-item"><span class="badge-warn">Warn</span><p class="sanction-text"><strong>Promoción no autorizada:</strong> Enviar links de otros servidores o redes sociales por MD a los miembros. <strong>(Si reincide = ban.)</strong></p></div>
+      <div class="sanction-item"><span class="badge-warn">Warn</span><p class="sanction-text"><strong>Acumular 3 mutes en un día:</strong> Romper las reglas repetitivamente en faltas leves.</p></div>
+      <div class="sanction-item"><span class="badge-warn">Warn</span><p class="sanction-text"><strong>Toxicidad en Trade:</strong> Intentar engañar con valores falsos de frutas de forma agresiva.</p></div>
+      <div class="sanction-item"><span class="badge-warn">Warn</span><p class="sanction-text"><strong>Comercio de dinero real (RMT):</strong> Ofrecer frutas por Robux o dinero real.</p></div>
+    </div>
+  </div>
+
+  <!-- BANS -->
+  <div class="sanction-block ban-block">
+    <div class="sanction-header">
+      <span class="pill-ban">BANS</span>
+      <span class="sanction-title">🚫 Expulsiones</span>
+      <span class="section-emoji">🔨</span>
+    </div>
+    <div class="sanction-body">
+      <div class="sanction-item"><span class="badge-ban">Ban Auto</span><p class="sanction-text"><strong>Acumulación:</strong> 5 warns registrados = <strong>Ban Automático.</strong></p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban</span><p class="sanction-text"><strong>Estafa (Scam):</strong> Robar frutas en un trade, prometer "dar la fruta después" y no cumplir, o usar scripts de trade falso.</p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban</span><p class="sanction-text"><strong>Evasión de sanciones:</strong> Entrar con una multicuenta para saltarse un mute o ban previo.</p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban Directo</span><p class="sanction-text"><strong>Contenido NSFW:</strong> Publicar imágenes 18+, gore, hentai o cualquier contenido adulto. <strong>Sin apelación.</strong></p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban</span><p class="sanction-text"><strong>Scripts / Exploits:</strong> Promover el uso de hacks para farmear en el juego o distribuirlos en el servidor.</p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban</span><p class="sanction-text"><strong>Raideo:</strong> Intentar dañar el servidor o participar en ataques masivos.</p></div>
+      <div class="sanction-item"><span class="badge-ban">Ban</span><p class="sanction-text"><strong>Promoción de estafas:</strong> Fotos, textos o links por MD promocionando cripto, Nitro, etc. (La mayoría son cuentas hackeadas. Si el usuario regresa y pide sus roles/niveles/dinero, se necesita prueba de que la cuenta era suya.)</p></div>
+    </div>
+  </div>
+
+  <!-- NOTA STAFF -->
+  <div class="note-box">
+    <div class="note-item">Si no cuentas con los permisos necesarios para aplicar la sanción (Mute, Warn o Ban), guarda pruebas (capturas/logs) y llama a un superior para que aplique la sanción.</div>
+    <div class="note-item">Todas las sanciones son acumulables — si alguien abre un ticket innecesario y empieza a insultar, se aplican el warn y el mute. Todo es acumulable excepto el ban.</div>
+    <div class="note-item">Esto también aplica al staff. Ser staff no te hace inmune a estas sanciones. 🚨</div>
+  </div>
+
+
+  <!-- ═══════ FORMULARIO ═══════ -->
+  <div class="divider" style="margin-top:48px"></div>
+
+  <div class="agreement-card">
+    <div class="agreement-header">
+      <span style="font-size:26px">✍️</span>
+      <h2>Confirmar Acuerdo</h2>
+    </div>
+    <div class="agreement-body">
+      <div id="success-banner" class="success-banner">
+        <span class="s-icon">🎉</span>
+        <p>¡Firma enviada correctamente!</p>
+        <small>El correo llegó a <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1665636666796462747a796e72797156717b777f7a3875797b">[email&#160;protected]</a> — Bienvenido/a al equipo 💜</small>
+      </div>
+      <div id="error-banner" class="error-banner">⚠️ Hubo un error al enviar. Intenta de nuevo.</div>
+      <div id="form-content">
+        <div class="form-row">
+          <div class="field">
+            <label>👤 Usuario de Discord</label>
+            <input type="text" id="username" placeholder="ej: btwyumii" maxlength="60">
+          </div>
+          <div class="field">
+            <label>🏷️ Rango en el Staff</label>
+            <select id="role">
+              <option value="" disabled selected>Selecciona tu rango</option>
+              <option value="Moderador">🛡️ Moderador</option>
+              <option value="Admin">👑 Admin</option>
+              <option value="Helper">🤝 Helper</option>
+              <option value="Otro">✨ Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>💬 Comentario (opcional)</label>
+          <textarea id="comment" placeholder="Puedes dejar una opinión, duda o nota sobre el reglamento..."></textarea>
+        </div>
+        <label class="checkbox-wrap" for="confirm-check">
+          <input type="checkbox" id="confirm-check">
+          <span class="checkbox-label">He leído y comprendo <strong>todas las reglas</strong> del presente acuerdo. Acepto que su incumplimiento puede resultar en la pérdida inmediata de mi rango sin derecho a apelación. ✅</span>
+        </label>
+        <div id="sending-state" class="sending-state">
+          <span class="spin">⏳</span><br>Enviando firma...
+        </div>
+        <button class="submit-btn" id="submit-btn" disabled onclick="submitAgreement()">
+          🖊️ Firmar Acuerdo
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Made by <span>@btwyumii</span></div>
+<div class="toast" id="toast">✅ Firma enviada con éxito</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const FORMSPREE = 'https://formspree.io/f/xpqyjnnl';
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('date-stamp').textContent =
+    `📅 Vigente desde: ${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()}`;
+
+  const checkBtn = () => {
+    const u = document.getElementById('username').value.trim();
+    const r = document.getElementById('role').value;
+    const c = document.getElementById('confirm-check').checked;
+    document.getElementById('submit-btn').disabled = !(u && r && c);
+  };
+  ['username','role','confirm-check'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', checkBtn);
+    el.addEventListener('change', checkBtn);
+  });
+
+  async function submitAgreement() {
+    const username = document.getElementById('username').value.trim();
+    const role     = document.getElementById('role').value;
+    const comment  = document.getElementById('comment').value.trim();
+    const n = new Date();
+    const date = `${pad(n.getDate())}/${pad(n.getMonth()+1)}/${n.getFullYear()} ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+
+    document.getElementById('submit-btn').style.display = 'none';
+    document.getElementById('sending-state').style.display = 'block';
+    document.getElementById('error-banner').style.display = 'none';
+
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          usuario_discord: username,
+          rango: role,
+          comentario: comment || '(sin comentario)',
+          fecha: date,
+          _subject: `✅ Nueva Firma Staff — ${username} (${role})`
+        })
+      });
+      if (res.ok) {
+        document.getElementById('form-content').style.display = 'none';
+        document.getElementById('success-banner').style.display = 'block';
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+      } else {
+        throw new Error();
+      }
+
+      document.getElementById('sending-state').style.display = 'none';
+      document.getElementById('submit-btn').style.display = 'block';
+      document.getElementById('error-banner').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
